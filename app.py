@@ -518,11 +518,11 @@ if uploaded_file is not None:
             disabled=not decisions,
         )
 
-       st.caption(
+    st.caption(
         "Saved review decisions are associated with the "
         "analyzed log fingerprint, reviewer identifier, "
         "and UTC timestamp. Decisions are stored in a "
-        "persistent local SQLite database and can be exported."
+        "persistent local SQLite database and can be exported. "
         "The default retention period is 90 days, "
         "configurable through REVIEW_RETENTION_DAYS. "
         "Expired decisions are removed during log analysis. "
