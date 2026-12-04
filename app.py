@@ -397,9 +397,29 @@ if uploaded_file is not None:
                                 notes.strip()
                             ),
                         }
+                        try:
+                            saved_review = save_review(review)
 
-                        st.success("Review decision saved.")
+                        except (
+                            sqlite3.Error,
+                            OSError,
+                            ValueError,
+                        ):
+                            st.error(
+                                "Unable to persist review decision. "
+                                "The decision was not saved."
+                            )
 
+                        else:
+                            st.session_state.decisions[
+                                review_key
+                            ] = saved_review
+
+                            st.success(
+                                "Review decision saved to "
+                                "persistent local storage."
+                            )
+                            
                 saved_review = st.session_state.decisions.get(
                     review_key, {}
                 )
@@ -454,12 +474,13 @@ if uploaded_file is not None:
             disabled=not decisions,
         )
 
-    st.caption(
+       st.caption(
         "Saved review decisions are associated with the "
         "analyzed log fingerprint, reviewer identifier, "
-        "and UTC timestamp. Decisions remain in the current "
-        "application session and can be exported. "
+        "and UTC timestamp. Decisions are stored in a "
+        "persistent local SQLite database and can be exported. "
         "Reviewer identity is self-reported. "
+        "Storage is not encrypted or tamper-proof. "
         "No decisions are sent to ADOP."
     )
 else:
