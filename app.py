@@ -4,10 +4,10 @@ import streamlit as st
 from datetime import datetime, timezone
 
 import sqlite3
-
 from review_storage import (
     save_review,
     load_latest_reviews,
+    purge_expired_reviews,
 )
 
 from analyzer import (
@@ -57,7 +57,9 @@ if uploaded_file is not None:
     high_count = sum(a["risk"] == "HIGH" for a in alerts)
     log_hash = report["log_integrity"]["log_hash"]
     
-    try:
+        try:
+        purge_expired_reviews()
+
         st.session_state.decisions = load_latest_reviews(
             log_hash
         )
@@ -478,7 +480,10 @@ if uploaded_file is not None:
         "Saved review decisions are associated with the "
         "analyzed log fingerprint, reviewer identifier, "
         "and UTC timestamp. Decisions are stored in a "
-        "persistent local SQLite database and can be exported. "
+        "persistent local SQLite database and can be exported."
+        "The default retention period is 90 days, "
+        "configurable through REVIEW_RETENTION_DAYS. "
+        "Expired decisions are removed during log analysis. "
         "Reviewer identity is self-reported. "
         "Storage is not encrypted or tamper-proof. "
         "No decisions are sent to ADOP."
