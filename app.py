@@ -58,7 +58,7 @@ if uploaded_file is not None:
     high_count = sum(a["risk"] == "HIGH" for a in alerts)
     log_hash = report["log_integrity"]["log_hash"]
     
-        try:
+    try:
         purge_expired_reviews()
 
         st.session_state.decisions = load_latest_reviews(
