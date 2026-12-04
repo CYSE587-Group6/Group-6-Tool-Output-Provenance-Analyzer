@@ -365,7 +365,7 @@ Reviewer identities are self-reported, and decisions are
 maintained in Streamlit session state rather than permanent,
 authenticated audit storage.
 
-### 13. Persistent Reviewer Decisions (PoC v1.0)
+## 13. Persistent Reviewer Decisions (PoC v1.0)
 
 PoC v1.0 addresses Deliverable 4 feedback by replacing session-only reviewer decision storage with a persistent local SQLite database.
 
