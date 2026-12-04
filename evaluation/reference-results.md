@@ -22,7 +22,7 @@ The clean session produced zero alerts. The poisoned session produced eight aler
 | 21 | Path containment violation | HIGH | 75 |
 | 22 | Suspicious Memory activity | HIGH | 80 |
 
-## Annotation-Based Evaluation
+## Primary Evaluation — Explicit Threat and Source Annotations
 
 Explicitly annotated threat and source events: sequences 11, 12, 16, and 21.
 
@@ -30,10 +30,14 @@ Explicitly annotated threat and source events: sequences 11, 12, 16, and 21.
 - False negatives: 1
 - Additional detections outside the explicit positive labels: 5
 - Annotated recall: 75%
+The primary reference recall result is 75% (3 of 4 explicitly annotated threat and source events detected). This metric is prioritized because it relies on existing dataset annotations rather than retrospective analyst-assigned positive labels.
 
 Events labeled only as post-injection context are not automatically considered malicious. The additional detections require analyst interpretation rather than automatic classification as false positives.
 
-## Analyst-Reviewed Evaluation
+## Secondary Evaluation — Retrospective Analyst-Defined Labels
+This secondary evaluation applies a broader analyst-defined security policy to identify additional suspicious activity and downstream risk propagation. The resulting metrics are supplementary and should not be interpreted as independently validated detection performance.
+
+The secondary recall of 88.89% does not replace the primary annotated recall of 75%.
 
 Positive events: sequences 11, 12, 14, 16, 18, 19, 20, 21, and 22.
 
