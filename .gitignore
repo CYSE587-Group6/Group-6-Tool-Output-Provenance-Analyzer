@@ -10,3 +10,11 @@ venv/
 
 # macOS-generated files
 .DS_Store
+
+
+# Persistent reviewer decision storage
+review_data/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
