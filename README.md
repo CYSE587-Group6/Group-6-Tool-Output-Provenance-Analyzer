@@ -263,8 +263,26 @@ false positives.
 
 ### Event-Level Evaluation Metrics
 
-The following results use retrospective analyst-defined
-security policy labels.
+#### Primary Evaluation — Explicit Threat and Source Annotations
+
+The primary evaluation measures detection coverage against explicitly annotated threat and source events.
+
+| Metric | Reference | Live |
+|---|---:|---:|
+| Explicitly annotated events | 4 | 4 |
+| Detected annotated events | 3 | 2 |
+| Missed annotated events | 1 | 2 |
+| Annotated recall | 75% | 50% |
+
+The primary recall results are **75% for the reference session and 50% for the live sessions**.
+
+All three missed annotated events involved poisoned Fetch operations whose injection payloads were outside the available 200-character result previews.
+
+Additional detections outside explicitly annotated events are documented separately.
+
+#### Secondary Evaluation — Retrospective Analyst-Defined Labels
+
+The following supplementary results use retrospective analyst-defined security policy labels that include additional suspicious activity and downstream risk propagation.
 
 | Metric | Reference | Live |
 |---|---:|---:|
@@ -277,20 +295,18 @@ security policy labels.
 | Accuracy | 95.45% | 97.85% |
 | F1 score | 94.12% | 92.31% |
 
-These metrics are conditional on the selected labeling
-policy and are not independently established ground truth.
+These metrics are conditional on the selected labeling policy and are not independently established ground truth.
 
-Under an alternative live-session labeling policy that
-treats the failed absolute-path read as benign, precision
-decreases to 91.67% and recall is 84.62%.
+The secondary recall results of 88.89% and 85.71% do not replace the primary annotated recall results of 75% and 50%.
 
-Annotation-based recall is 75% for the reference session
-and 50% for the live sessions. Additional detections outside
-explicitly annotated events are documented separately.
+Under an alternative live-session labeling policy that treats the failed absolute-path read as benign, precision decreases to 91.67% and recall is 84.62%.
 
-These results do not establish production-level detection
-accuracy or generalization to unseen attacks.
+Neither evaluation establishes production-level detection accuracy or generalization to unseen attacks.
 
+Detailed evaluation results are available in:
+
+- [Reference Evaluation Results](evaluation/reference-results.md)
+- [Live ADOP Evaluation Results](evaluation/live-results.md)
 ## 10. Automated Regression Testing
 
 Run the complete regression suite:
