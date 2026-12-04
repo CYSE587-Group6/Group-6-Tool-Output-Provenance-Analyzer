@@ -56,9 +56,17 @@ if uploaded_file is not None:
 
     high_count = sum(a["risk"] == "HIGH" for a in alerts)
     log_hash = report["log_integrity"]["log_hash"]
-
-    if "decisions" not in st.session_state:
-        st.session_state.decisions = {}
+    
+    try:
+        st.session_state.decisions = load_latest_reviews(
+            log_hash
+        )
+    except (sqlite3.Error, OSError, ValueError):
+        st.error(
+            "Unable to access persistent reviewer storage. "
+            "Review decisions are unavailable."
+        )
+        st.stop()
 
     st.sidebar.header("Review Governance")
 
@@ -371,7 +379,7 @@ if uploaded_file is not None:
                         st.error("Document the reason for your decision.")
 
                     else:
-                        st.session_state.decisions[review_key] = {
+                        review = {
                             "log_hash": log_hash,
                             "record_index": record_index,
                             "evidence_reference": alert.get(
