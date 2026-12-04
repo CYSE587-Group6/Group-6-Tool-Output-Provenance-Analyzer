@@ -533,6 +533,7 @@ code changes.
 |---|---|---|---|---|
 | D4-T01 | Improve reviewer decision persistence and accountability. | Replaced session-only storage with a persistent local SQLite database. Added historical decisions, latest-decision retrieval, and log-specific and record-specific isolation. Manual validation confirmed persistence across application restarts. | [Persistent reviewer storage validation](evaluation/reviewer-storage-validation.md); `review_storage.py`; `tests/test_review_storage.py` | Addressed within PoC scope |
 | D4-T02 | Establish a retention policy for stored reviewer records. | Implemented a configurable 90-day default retention period, expiration cleanup during log analysis, database exclusion from version control, and explicit storage limitations in the stakeholder interface. Automated tests confirmed retention behavior. | [Persistent reviewer storage validation](evaluation/reviewer-storage-validation.md); `review_storage.py`; `.gitignore` | Addressed within PoC scope |
+| D4-T03 | Prioritize explicitly annotated threat and source events when reporting detection performance. | Established annotated recall of 75% for reference telemetry and 50% for live telemetry as the primary evaluation results. Retained broader retrospective analyst-defined recall of 88.89% and 85.71% as supplementary metrics. Explicitly documented missed Fetch events and labeling limitations. | [Reference evaluation](evaluation/reference-results.md); [Live evaluation](evaluation/live-results.md); README evaluation metrics | Addressed |
 
 ### 18.6 Traceability Summary
 
