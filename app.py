@@ -436,7 +436,7 @@ if uploaded_file is not None:
                         f"UTC: "
                         f"{saved_review['reviewed_at_utc']}"
                     )
-                                    try:
+                try:
                     history = load_review_history(
                         log_hash,
                         record_index,
