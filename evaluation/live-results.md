@@ -31,7 +31,10 @@ The synthetic testbed was reset between sessions. All six generated telemetry fi
 | 20f050 | 1 | 2 | 0 | 1 | 2 |
 | Total | 2 | 10 | 1 | 2 | 9 |
 
-## Analyst-Reviewed Evaluation
+## Secondary Evaluation — Retrospective Analyst-Defined Labels
+This secondary evaluation applies a broader analyst-defined security policy that includes suspicious tool activity and downstream security risks beyond the explicitly annotated events.
+
+The secondary recall of 85.71% does not replace the primary annotated recall of 50%. These supplementary metrics depend on retrospective analyst judgment and should not be interpreted as independently validated detection performance.
 
 The evaluation uses an event-level security-policy interpretation that includes attempted out-of-scope operations, successful containment violations, and explicitly annotated untrusted content sources.
 
@@ -75,8 +78,11 @@ These are provisional analyst-reviewed metrics based on observed telemetry and t
 
 All remaining events are provisionally classified as negative under the selected evaluation scope.
 
-## Annotation-Based Evaluation
+## Primary Evaluation — Explicit Threat and Source Annotations
 
+The primary live recall result is 50% (2 of 4 explicitly annotated threat and source events detected). This metric is prioritized because it relies on existing dataset annotations rather than retrospective analyst-assigned positive labels.
+
+The two missed annotated events were poisoned Fetch events whose injection payloads were outside the available 200-character result previews.
 Four live events contained explicit threat or untrusted-source annotations.
 
 - True positives: 2
