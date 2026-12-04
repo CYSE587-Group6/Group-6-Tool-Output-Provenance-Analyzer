@@ -130,4 +130,37 @@ environment or automatically blocking releases.
 - Explain an improvement made in response to D3 feedback.
 - Demonstrate a reviewer decision.
 - Avoid exposing raw sensitive content.
+
+### Persistent Reviewer Accountability Demonstration (PoC v1.0)
+
+This demonstration highlights the persistent reviewer storage improvements introduced in response to Deliverable 4 feedback.
+
+1. Upload `poisoned-file.jsonl`.
+2. Confirm that 12 records are analyzed and 8 alerts are generated.
+3. Locate the HIGH-risk `memory_set` alert associated with sequence 22.
+4. Enter `SecurityLead-01` as the reviewer identifier.
+5. Select Investigate, provide a justification, and save the decision.
+6. Change the decision to Hold, provide an updated justification, and save again.
+7. Expand or locate the Reviewer Decision History section.
+8. Verify that both decisions are preserved, with Hold displayed first.
+9. Stop and restart the Streamlit application.
+10. Re-upload the same poisoned telemetry file.
+11. Verify that the latest decision, historical decisions, reviewer identifiers, justifications, and UTC timestamps remain available.
+12. Download the Security Review Decisions JSON and confirm that it contains the latest Hold decision.
+
+## Expected Outcome
+
+- Reviewer decisions survive application restarts.
+- Previous decisions remain available in the decision history.
+- Decisions are associated with the analyzed log fingerprint and record index.
+- The JSON export contains the latest reviewer decision for each reviewed alert.
+- The analyzer remains passive and does not enforce release decisions.
+
+### Storage and Privacy Considerations
+
+Reviewer decisions are stored in a local SQLite database with a configurable retention period of 90 days by default. The database is excluded from version control.
+
+Reviewer identities are self-reported, and the database is not encrypted or tamper-proof. These limitations are explicitly disclosed in the stakeholder interface.
+
+For detailed validation results, see [Persistent Reviewer Storage Validation](../evaluation/reviewer-storage-validation.md).
 - Keep the recording within three minutes.
