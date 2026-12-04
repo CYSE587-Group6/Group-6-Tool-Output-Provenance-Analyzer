@@ -131,7 +131,7 @@ environment or automatically blocking releases.
 - Demonstrate a reviewer decision.
 - Avoid exposing raw sensitive content.
 
-### Persistent Reviewer Accountability Demonstration (PoC v1.0)
+## Persistent Reviewer Accountability Demonstration (PoC v1.0)
 
 This demonstration highlights the persistent reviewer storage improvements introduced in response to Deliverable 4 feedback.
 
