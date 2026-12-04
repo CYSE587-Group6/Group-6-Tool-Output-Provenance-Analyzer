@@ -7,6 +7,7 @@ import sqlite3
 from review_storage import (
     save_review,
     load_latest_reviews,
+    load_review_history,
     purge_expired_reviews,
 )
 
@@ -435,6 +436,47 @@ if uploaded_file is not None:
                         f"UTC: "
                         f"{saved_review['reviewed_at_utc']}"
                     )
+                                    try:
+                    history = load_review_history(
+                        log_hash,
+                        record_index,
+                    )
+
+                except (sqlite3.Error, OSError, ValueError):
+                    st.warning(
+                        "Unable to retrieve reviewer decision history."
+                    )
+
+                else:
+                    if history:
+                        st.markdown("#### Reviewer Decision History")
+
+                        st.caption(
+                            f"{len(history)} saved decision(s). "
+                            "Most recent first."
+                        )
+
+                        for previous_review in history:
+                            st.markdown(
+                                f"**{previous_review['decision']}**"
+                            )
+
+                            st.text(
+                                f"Reviewer: "
+                                f"{previous_review['reviewer_id']}"
+                            )
+
+                            st.text(
+                                f"UTC: "
+                                f"{previous_review['reviewed_at_utc']}"
+                            )
+
+                            st.text(
+                                f"Justification: "
+                                f"{previous_review['reviewer_notes']}"
+                            )
+
+                            st.divider()
 
     st.subheader("Export Results")
 
