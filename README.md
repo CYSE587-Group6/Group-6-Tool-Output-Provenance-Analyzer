@@ -2,7 +2,7 @@
 
 **George Mason University | Fall 2026**  
 **CYSE-587 / SYST-687**  
-**Deliverable 4 — PoC v0.8**
+**Shark Tank Final**
 
 ## 1. Project Overview
 
@@ -365,7 +365,30 @@ Reviewer identities are self-reported, and decisions are
 maintained in Streamlit session state rather than permanent,
 authenticated audit storage.
 
-## 13. Known Limitations
+### 13. Persistent Reviewer Decisions (PoC v1.0)
+
+PoC v1.0 addresses Deliverable 4 feedback by replacing session-only reviewer decision storage with a persistent local SQLite database.
+
+The enhanced reviewer workflow supports:
+
+- Persistent Approve, Investigate, and Hold decisions across application restarts.
+- Historical decision records with reviewer identifiers, justifications, and UTC timestamps.
+- Log-specific and record-specific decision isolation.
+- Retrieval of the latest reviewer decision.
+- Export of current reviewer decisions in JSON format.
+- Configurable retention with a default period of 90 days.
+
+Reviewer decisions are stored locally in `review_data/review_decisions.sqlite3`. The database and associated auxiliary files are excluded from version control.
+
+The retention period can be configured through the `REVIEW_RETENTION_DAYS` environment variable. Expired records are removed during log analysis.
+
+Validation includes 16 new automated storage tests, bringing the complete regression suite to 97 passing tests. Manual Streamlit validation also confirmed decision history preservation, persistence across application restarts, review exports, and log isolation.
+
+Reviewer identities remain self-reported, and the local database is not encrypted or tamper-proof. Production deployment would require authenticated identities, access controls, and secure audit storage.
+
+Detailed validation results are available in [Persistent Reviewer Storage Validation](evaluation/reviewer-storage-validation.md).
+
+## 14. Known Limitations
 
 - Fetch output previews may be truncated to 200 characters.
 - Hidden injection payloads cannot be directly detected.
@@ -385,7 +408,7 @@ authenticated audit storage.
 - The prototype does not automatically block tool execution
   or software releases.
 
-## 14. Development Progression
+## 15. Development Progression
 
 | Version | Deliverable | Development Focus |
 |---|---|---|
@@ -397,7 +420,7 @@ The D4 prototype addresses technical feedback from earlier
 deliverables while explicitly documenting unresolved
 limitations.
 
-## 15. Future Development
+## 16. Future Development
 
 Potential V2 capabilities include:
 
@@ -412,7 +435,7 @@ Potential V2 capabilities include:
 These capabilities are proposed future work and are not
 implemented in PoC v0.8.
 
-## 16. Project References
+## 17. Project References
 
 - [Official ADOP Testbed](https://github.com/GMU-CYSE/adop-cyse)
 - [ADOP Log Schema](https://github.com/GMU-CYSE/adop-cyse/blob/main/docs/LOG_SCHEMA.md)
@@ -421,7 +444,7 @@ implemented in PoC v0.8.
 Developed for the George Mason University cybersecurity
 systems engineering capstone project.
 
-## 17. Feedback-to-Change Traceability
+## 18. Feedback-to-Change Traceability
 
 The following tables document the team's response to
 Deliverable 2 and Deliverable 3 feedback.
@@ -431,7 +454,7 @@ Feedback involving the report, pitch, or future architecture
 is identified separately rather than attributed to unrelated
 code changes.
 
-### 17.1 Deliverable 2 Feedback
+### 18.1 Deliverable 2 Feedback
 
 | ID | Instructor Feedback | Change or Response | Commit Evidence | Status |
 |---|---|---|---|---|
@@ -446,7 +469,7 @@ code changes.
 | D2-09 | Improve presentation details, readable diagrams, measurable validation targets, ownership, and team development history. | Added structured evaluation documentation, 81 regression tests, interface validation, and a demonstration guide. Report formatting and team ownership require separate verification. Repository maintenance remains centralized. | `eba4424`, `414c7fe`, `0e59c1d`, `1c28af5` | Partial |
 | D2-10 | Share the repository directly with the instructor. | The D4 repository link and full repository archive are required submission artifacts. Instructor access must be verified before submission. | Not a code change | Submission verification pending |
 
-### 17.2 Deliverable 3 Technical Feedback
+### 18.2 Deliverable 3 Technical Feedback
 
 | ID | Instructor Feedback | Change or Response | Commit Evidence | Status |
 |---|---|---|---|---|
@@ -460,7 +483,7 @@ code changes.
 | D3-T08 | Remove duplicated parsing between the analyzer and Streamlit. | Implemented a shared JSON/JSONL parser and reused it in the graphical interface. | `db98849`, `0dd0e9f`, `007b6e4` | Addressed |
 | D3-T09 | Add deterministic unit tests and reproducible reference-session tests. | Implemented 81 regression tests covering parsing, privacy, detection, provenance, registry verification, deduplication, source detection, Memory retention, and dependency risk propagation. | `65ddacf`, `4c5e6f5`, `1b757bd`, `2ea79eb`, `939560c`, `351a935`, `d5724f7`, `64adbda`, `7716995`, `4b0db13` | Addressed |
 
-### 17.3 Deliverable 3 Architecture and Formative Feedback
+### 18.3 Deliverable 3 Architecture and Formative Feedback
 
 | ID | Instructor Feedback | Change or Response | Commit Evidence | Status |
 |---|---|---|---|---|
@@ -475,7 +498,7 @@ code changes.
 | D3-F09 | Provide a stronger justification for Static mode. | Passive retrospective analysis aligns with the stakeholder's pre-release evidence review and preserves the fixed ADOP environment. Live-generated telemetry expands evaluation without requiring active enforcement or testbed modification. | `414c7fe`, `0e59c1d` | Repository documentation addressed |
 | D3-F10 | Improve repository contribution history and team participation. | Repository history now documents incremental development, regression testing, evaluation, and interface improvements. Repository maintenance remains centralized and does not independently demonstrate contributions from every member. | D4 Git history | Partial |
 
-### 17.4 Deliverable 3 Demonstration and Shark Feedback
+### 18.4 Deliverable 3 Demonstration and Shark Feedback
 
 | ID | Instructor Feedback | Change or Response | Commit Evidence | Status |
 |---|---|---|---|---|
@@ -489,7 +512,7 @@ code changes.
 | D3-S03 | Show the release gate as a compelling product direction. | The demonstration shows a Security Lead placing a release recommendation on Hold with supporting evidence and reviewer justification. Actual CI/CD enforcement remains proposed V2 work. | `cf0c0c2`, `921bf71`, `1c28af5` | Partial |
 | D3-S04 | Show detection misses openly. | Explicitly documented the missed reference Fetch event and two missed live Fetch events, along with the 200-character preview limitation and annotation-based recall. | `eba4424`, `414c7fe` | Addressed |
 
-### 17.5 Traceability Summary
+### 18.5 Traceability Summary
 
 The D4 implementation expands the prototype beyond the
 original two Git-related detections.
