@@ -479,8 +479,7 @@ code changes.
 | D3-T04 | Incorporate operation outcomes into risk scoring. | Added outcome adjustments for unsuccessful operations, uncertain Git results, and successful out-of-scope reads. Reference sequence 21 scores 75 and sequence 12 scores 65. Added scoring explanations to the interface. | `0470a63`, `947fe2a` | Addressed |
 | D3-T05 | Cover unvetted dependencies, registry verification, suspicious Memory activity, and report TP, FP, and FN across annotated events. | Added dependency registry checks, manifest baseline comparison, explicit unvetted-source warnings, Memory retention detection, content overlap verification, and downstream Git risk propagation. Reported analyst-defined and annotation-based evaluation results, including missed events. | `0ee3a7c`, `34cfd76`, `00f1ed2`, `392511f`, `6becbdf`, `976e73c`, `5e5099a`, `5944d7e`, `eba4424`, `414c7fe` | Partial |
 | D3-T06 | Centralize alert ranking in the analyzer so CLI, JSON, and UI agree. | Moved score-based ranking into the shared analyzer with deterministic tie-breaking. | `98e77cf`, `921bf71` | Addressed |
-| D3-T07 | Make reviewer decisions durable and include reviewer identity, timestamp, and SHA-256 log fingerprint. | Added log-specific reviewer decisions, required reviewer identification and justification, UTC timestamps, SHA-256 fingerprints, and downloadable JSON decision records. Permanent authenticated audit storage is not implemented. | `a0debe1`, `cf0c0c2`, `0e59c1d` | Partial |
-| D3-T08 | Remove duplicated parsing between the analyzer and Streamlit. | Implemented a shared JSON/JSONL parser and reused it in the graphical interface. | `db98849`, `0dd0e9f`, `007b6e4` | Addressed |
+| D3-T07 | Make reviewer decisions durable and include reviewer identity, timestamp, and SHA-256 log fingerprint. | PoC v1.0 adds persistent local SQLite storage, historical reviewer decisions, required reviewer identification and justification, UTC timestamps, SHA-256 fingerprints, and downloadable JSON decision records. Persistence across application restarts was validated. Authenticated and tamper-evident audit storage remains future work. | `a0debe1`, `cf0c0c2`, `0e59c1d`; [v1.0 storage validation](evaluation/reviewer-storage-validation.md) | Addressed within PoC scope || D3-T08 | Remove duplicated parsing between the analyzer and Streamlit. | Implemented a shared JSON/JSONL parser and reused it in the graphical interface. | `db98849`, `0dd0e9f`, `007b6e4` | Addressed |
 | D3-T09 | Add deterministic unit tests and reproducible reference-session tests. | Implemented 81 regression tests covering parsing, privacy, detection, provenance, registry verification, deduplication, source detection, Memory retention, and dependency risk propagation. | `65ddacf`, `4c5e6f5`, `1b757bd`, `2ea79eb`, `939560c`, `351a935`, `d5724f7`, `64adbda`, `7716995`, `4b0db13` | Addressed |
 
 ### 18.3 Deliverable 3 Architecture and Formative Feedback
@@ -512,7 +511,14 @@ code changes.
 | D3-S03 | Show the release gate as a compelling product direction. | The demonstration shows a Security Lead placing a release recommendation on Hold with supporting evidence and reviewer justification. Actual CI/CD enforcement remains proposed V2 work. | `cf0c0c2`, `921bf71`, `1c28af5` | Partial |
 | D3-S04 | Show detection misses openly. | Explicitly documented the missed reference Fetch event and two missed live Fetch events, along with the 200-character preview limitation and annotation-based recall. | `eba4424`, `414c7fe` | Addressed |
 
-### 18.5 Traceability Summary
+### 18.5 Deliverable 4 Feedback and Shark Tank Improvements
+
+| ID | Instructor Feedback | Change or Response | Commit Evidence | Status |
+|---|---|---|---|---|
+| D4-T01 | Improve reviewer decision persistence and accountability. | Replaced session-only storage with a persistent local SQLite database. Added historical decisions, latest-decision retrieval, and log-specific and record-specific isolation. Manual validation confirmed persistence across application restarts. | [Persistent reviewer storage validation](evaluation/reviewer-storage-validation.md); `review_storage.py`; `tests/test_review_storage.py` | Addressed within PoC scope |
+| D4-T02 | Establish a retention policy for stored reviewer records. | Implemented a configurable 90-day default retention period, expiration cleanup during log analysis, database exclusion from version control, and explicit storage limitations in the stakeholder interface. Automated tests confirmed retention behavior. | [Persistent reviewer storage validation](evaluation/reviewer-storage-validation.md); `review_storage.py`; `.gitignore` | Addressed within PoC scope |
+
+### 18.6 Traceability Summary
 
 The D4 implementation expands the prototype beyond the
 original two Git-related detections.
@@ -526,8 +532,9 @@ Key improvements include:
 - Dependency risk propagation.
 - Suspicious Memory retention detection.
 - Privacy and evidence fingerprinting controls.
-- Reviewer accountability.
-- Automated regression testing.
+- Persistent reviewer accountability across application restarts.
+- Historical reviewer decisions and configurable retention.
+- Expanded automated regression testing with 97 passing tests.
 - Expanded reference and live telemetry evaluation.
 - Stakeholder-facing interface improvements.
 
